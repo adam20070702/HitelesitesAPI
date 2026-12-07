@@ -25,9 +25,9 @@ namespace HitelesitesAPI.Controllers
                 {
                     return BadRequest("Nem lehet üres adatokkal felhasználót létrehozni.");
                 }
-                _context.Users.Add(user);
+                await _context.Users.AddAsync(user);
                 await _context.SaveChangesAsync();
-                return Ok(user);
+                return StatusCode(200, new { Message = "A usert sikeresen mentettük " , Object = user });
             }
             catch (Exception ex)
             {
